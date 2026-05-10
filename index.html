@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Quiz FLE A1 – L'adjectif interrogatif QUEL</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=DM+Sans:wght@300;400;500&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --blue:#1a3a6b;--blue-light:#e8eef8;--blue-mid:#4a72b8;
+  --teal:#0f6b5a;--teal-light:#e6f4f1;--teal-mid:#2a9d87;
+  --gold:#c8a84b;--gold-light:#fdf6e3;
+  --green:#1a6b3a;--green-light:#e8f8ee;
+  --red:#8b1a1a;--red-light:#f8e8e8;
+  --gray:#6b7280;--gray-light:#f4f4f2;
+  --white:#fff;--text:#1c1c1e;--border:#ddd8ce;
+  --radius:14px;--radius-sm:9px;
+}
+body{font-family:'DM Sans',sans-serif;background:#f5f3ee;color:var(--text);min-height:100vh}
+
+/* HEADER */
+header{background:linear-gradient(135deg,var(--blue) 0%,#0d2a55 100%);padding:3rem 2rem 2.8rem;text-align:center;position:relative;overflow:hidden}
+header::before{content:'';position:absolute;top:-80px;right:-80px;width:260px;height:260px;border-radius:50%;background:rgba(200,168,75,.1)}
+header::after{content:'';position:absolute;bottom:-50px;left:-50px;width:180px;height:180px;border-radius:50%;background:rgba(42,157,135,.12)}
+.header-inner{position:relative;z-index:1}
+.quel-badge{display:inline-flex;gap:.5rem;margin-bottom:1.3rem;flex-wrap:wrap;justify-content:center}
+.quel-badge span{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);color:var(--white);font-size:1rem;font-weight:500;padding:.3rem .85rem;border-radius:8px;letter-spacing:.04em}
+.quel-badge span.active{background:var(--gold);color:var(--blue);border-color:var(--gold)}
+header h1{font-family:'Playfair Display',serif;color:var(--white);font-size:2.1rem;font-weight:600;line-height:1.25;margin-bottom:.6rem}
+header p{color:rgba(255,255,255,.7);font-size:.97rem;font-weight:300}
+.level-badge{display:inline-block;margin-top:1rem;background:var(--teal-mid);color:var(--white);font-size:.75rem;font-weight:500;padding:.3rem 1rem;border-radius:20px;letter-spacing:.08em;text-transform:uppercase}
+
+/* MÉMO */
+.rule-box{max-width:760px;margin:2rem auto 0;padding:0 1.5rem}
+.rule-inner{background:var(--white);border:1px solid var(--border);border-radius:var(--radius);padding:1.4rem 1.8rem;border-top:4px solid var(--gold)}
+.rule-title{font-size:.74rem;font-weight:500;color:var(--gold);text-transform:uppercase;letter-spacing:.1em;margin-bottom:1rem}
+.rule-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:.7rem}
+@media(max-width:500px){.rule-grid{grid-template-columns:repeat(2,1fr)}}
+.rule-card{background:var(--blue-light);border-radius:var(--radius-sm);padding:.8rem .9rem;text-align:center}
+.rule-form{font-family:'Playfair Display',serif;font-size:1.3rem;color:var(--blue);font-weight:600}
+.rule-label{font-size:.72rem;color:var(--gray);margin-top:.2rem;line-height:1.3}
+.rule-ar{font-family:'Amiri',serif;font-size:.9rem;color:var(--teal);direction:rtl;margin-top:.25rem}
+
+/* PROGRESSION */
+.progress-wrap{background:var(--white);border-bottom:1px solid var(--border);padding:.9rem 2rem;position:sticky;top:0;z-index:100;display:none;align-items:center;gap:1.2rem}
+.progress-bar{flex:1;height:7px;background:#e5e1d8;border-radius:4px;overflow:hidden}
+.progress-fill{height:100%;background:linear-gradient(90deg,var(--teal-mid),var(--gold));border-radius:4px;transition:width .4s ease;width:0%}
+.progress-label{font-size:.82rem;color:var(--gray);min-width:72px;text-align:right;font-weight:500}
+
+/* MAIN */
+main{max-width:760px;margin:0 auto;padding:1.8rem 1.5rem 4rem}
+
+/* SECTION */
+.section-label{display:flex;align-items:center;gap:.9rem;margin:2.2rem 0 1.3rem;flex-wrap:wrap}
+.section-label h2{font-family:'Playfair Display',serif;font-size:1.2rem;color:var(--blue);font-weight:500;white-space:nowrap}
+.section-label .stag{background:var(--teal-light);color:var(--teal);font-size:.72rem;font-weight:500;padding:.2rem .65rem;border-radius:20px;text-transform:uppercase;letter-spacing:.07em;white-space:nowrap}
+.section-sep{flex:1;height:1px;background:var(--border);min-width:20px}
+
+/* CARD */
+.question-card{background:var(--white);border:1px solid var(--border);border-radius:var(--radius);padding:1.5rem 1.8rem;margin-bottom:1.1rem;transition:box-shadow .2s,transform .15s}
+.question-card:hover{box-shadow:0 3px 18px rgba(26,58,107,.08);transform:translateY(-1px)}
+.q-meta{display:flex;align-items:center;gap:.7rem;margin-bottom:.65rem;flex-wrap:wrap}
+.q-number{font-size:.72rem;font-weight:500;color:var(--gray);text-transform:uppercase;letter-spacing:.1em}
+.q-tag{font-size:.7rem;font-weight:600;padding:.18rem .6rem;border-radius:20px;text-transform:uppercase;letter-spacing:.07em;font-family:'Playfair Display',serif}
+.tag-quel{background:#e8eef8;color:var(--blue)}
+.tag-quelle{background:#e6f4f1;color:var(--teal)}
+.tag-quels{background:#fdf6e3;color:#8a6b10}
+.tag-quelles{background:#f8e8e8;color:var(--red)}
+.q-text{font-size:1.05rem;color:var(--text);line-height:1.65;font-weight:400}
+.q-text strong{color:var(--blue);font-weight:500}
+.q-text em{color:var(--teal);font-style:italic}
+.q-ar{font-family:'Amiri',serif;font-size:1rem;color:#555;direction:rtl;text-align:right;border-right:3px solid var(--gold);padding:.45rem .85rem .45rem 0;margin-top:.6rem;line-height:1.9;background:var(--gold-light);border-radius:0 var(--radius-sm) var(--radius-sm) 0}
+
+/* CHOIX */
+.choices{display:grid;grid-template-columns:repeat(4,1fr);gap:.55rem;margin-top:1.1rem}
+@media(max-width:520px){.choices{grid-template-columns:repeat(2,1fr)}}
+.choice{border:1.5px solid var(--border);border-radius:var(--radius-sm);padding:.7rem .5rem;cursor:pointer;font-size:1rem;font-family:'Playfair Display',serif;font-weight:500;background:var(--white);color:var(--text);text-align:center;transition:all .17s;letter-spacing:.02em}
+.choice:hover:not(:disabled){background:var(--blue-light);border-color:var(--blue-mid);color:var(--blue);transform:translateY(-1px)}
+.choice.correct{background:var(--green-light)!important;border-color:var(--green)!important;color:var(--green)!important}
+.choice.wrong{background:var(--red-light)!important;border-color:var(--red)!important;color:var(--red)!important}
+.choice.show-correct{background:var(--green-light)!important;border-color:var(--green)!important;color:var(--green)!important;opacity:.6}
+.choice:disabled{cursor:not-allowed}
+
+/* JUSTIFICATION */
+.justification{margin-top:.9rem;padding:.9rem 1.15rem;border-radius:var(--radius-sm);font-size:.88rem;line-height:1.65;display:none;animation:fadeUp .25s ease}
+.justification.show{display:block}
+.justification.correct-jus{background:var(--green-light);border-left:3px solid var(--green);color:#14532d}
+.justification.wrong-jus{background:var(--red-light);border-left:3px solid var(--red);color:#7f1d1d}
+.jus-icon{font-size:.76rem;font-weight:600;text-transform:uppercase;letter-spacing:.07em;opacity:.7;margin-bottom:.35rem}
+.jus-ar{font-family:'Amiri',serif;direction:rtl;text-align:right;margin-top:.55rem;font-size:.95rem;border-top:1px dashed rgba(0,0,0,.12);padding-top:.45rem;opacity:.88}
+
+@keyframes fadeUp{from{opacity:0;transform:translateY(-5px)}to{opacity:1;transform:translateY(0)}}
+
+/* RÉSULTAT */
+.result-panel{background:linear-gradient(135deg,var(--blue),#0d2a55);border-radius:var(--radius);padding:2.5rem 2rem;text-align:center;margin-top:2.5rem;display:none}
+.result-panel.show{display:block;animation:fadeUp .4s ease}
+.result-emoji{font-size:2.8rem;margin-bottom:.4rem}
+.result-score{font-family:'Playfair Display',serif;font-size:3.2rem;color:var(--white);font-weight:700}
+.result-sub{color:rgba(255,255,255,.6);font-size:.9rem;margin-top:.3rem}
+.result-breakdown{display:grid;grid-template-columns:repeat(4,1fr);gap:.8rem;margin:1.8rem 0}
+@media(max-width:480px){.result-breakdown{grid-template-columns:repeat(2,1fr)}}
+.rb-item{background:rgba(255,255,255,.1);border-radius:var(--radius-sm);padding:.9rem .5rem}
+.rb-form{font-family:'Playfair Display',serif;font-size:1.2rem;color:var(--gold);font-weight:600}
+.rb-score{font-size:.82rem;color:rgba(255,255,255,.75);margin-top:.25rem}
+.result-msg{color:rgba(255,255,255,.87);font-size:.97rem;line-height:1.6;margin:1rem 0 .3rem}
+.result-ar{font-family:'Amiri',serif;color:rgba(255,255,255,.62);font-size:1.05rem;direction:rtl;margin:.4rem 0 1.3rem}
+.btn-restart{display:inline-block;background:var(--gold);color:var(--blue);font-family:'DM Sans',sans-serif;font-size:.95rem;font-weight:500;padding:.8rem 2.2rem;border-radius:30px;border:none;cursor:pointer;transition:opacity .2s}
+.btn-restart:hover{opacity:.85}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <div class="quel-badge">
+      <span class="active">Quel</span>
+      <span>Quelle</span>
+      <span>Quels</span>
+      <span>Quelles</span>
+    </div>
+    <h1>L'adjectif interrogatif<br><span style="color:var(--gold)">QUEL</span></h1>
+    <p>Se présenter · Nom · Nationalité · Langue · Adresse</p>
+    <span class="level-badge">A1 — Débutant · 15 questions</span>
+  </div>
+</header>
+
+<div class="rule-box">
+  <div class="rule-inner">
+    <div class="rule-title">📌 Mémo — Accord de QUEL avec le nom</div>
+    <div class="rule-grid">
+      <div class="rule-card">
+        <div class="rule-form">Quel</div>
+        <div class="rule-label">masculin singulier<br><em>un prénom, un âge…</em></div>
+        <div class="rule-ar">مذكر مفرد</div>
+      </div>
+      <div class="rule-card">
+        <div class="rule-form">Quelle</div>
+        <div class="rule-label">féminin singulier<br><em>une langue, une ville…</em></div>
+        <div class="rule-ar">مؤنث مفرد</div>
+      </div>
+      <div class="rule-card">
+        <div class="rule-form">Quels</div>
+        <div class="rule-label">masculin pluriel<br><em>des pays, des sports…</em></div>
+        <div class="rule-ar">مذكر جمع</div>
+      </div>
+      <div class="rule-card">
+        <div class="rule-form">Quelles</div>
+        <div class="rule-label">féminin pluriel<br><em>des langues, des villes…</em></div>
+        <div class="rule-ar">مؤنث جمع</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="progress-wrap" id="progressWrap">
+  <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+  <span class="progress-label" id="progressLabel">0 / 15</span>
+</div>
+
+<main>
+  <div id="quiz-container"></div>
+  <div class="result-panel" id="resultPanel"></div>
+</main>
+
+<script>
+const Q = [
+  /* ═══ QUEL – masculin singulier ═══ */
+  {
+    form:'Quel', tag:'tag-quel',
+    text:'Complète la question :<br><em>« ___ est ton prénom ? »</em>',
+    ar:'أكمل السؤال :<br><em>« ___ هو اسمك الأول؟ »</em>',
+    choices:['Quel','Quelle','Quels','Quelles'], answer:0,
+    jus:'<strong>Quel</strong> → masculin singulier.<br><em>Prénom</em> = <strong>un</strong> prénom → masculin singulier. On accorde toujours QUEL avec le genre et le nombre du nom qui suit. ✔ <em>Quel est ton prénom ?</em>',
+    jar:'كلمة <em>prénom</em> (اسم أول) مذكر مفرد → <strong>Quel</strong>.'
+  },
+  {
+    form:'Quel', tag:'tag-quel',
+    text:'Complète la question :<br><em>« ___ âge avez-vous ? »</em>',
+    ar:'أكمل السؤال :<br><em>« ___ عمركم؟ »</em>',
+    choices:['Quelle','Quel','Quels','Quelles'], answer:1,
+    jus:'<strong>Quel</strong> → masculin singulier.<br><em>Âge</em> = <strong>un</strong> âge → masculin singulier. ✔ <em>Quel âge avez-vous ?</em>',
+    jar:'كلمة <em>âge</em> (عمر) مذكر مفرد → <strong>Quel</strong>.'
+  },
+  {
+    form:'Quel', tag:'tag-quel',
+    text:'Complète la question :<br><em>« ___ est votre pays d\'origine ? »</em>',
+    ar:'أكمل السؤال :<br><em>« ___ بلدكم الأصلي؟ »</em>',
+    choices:['Quels','Quelles','Quelle','Quel'], answer:3,
+    jus:'<strong>Quel</strong> → masculin singulier.<br><em>Pays</em> = <strong>un</strong> pays → masculin singulier. ✔ <em>Quel est votre pays d\'origine ?</em>',
+    jar:'كلمة <em>pays</em> (بلد) مذكر مفرد → <strong>Quel</strong>.'
+  },
+  {
+    form:'Quel', tag:'tag-quel',
+    text:'Complète la question :<br><em>« ___ est ton numéro de téléphone ? »</em>',
+    ar:'أكمل السؤال :<br><em>« ___ رقم هاتفك؟ »</em>',
+    choices:['Quelles','Quel','Quelle','Quels'], answer:1,
+    jus:'<strong>Quel</strong> → masculin singulier.<br><em>Numéro</em> = <strong>un</strong> numéro → masculin singulier. ✔ <em>Quel est ton numéro de téléphone ?</em>',
+    jar:'كلمة <em>numéro</em> (رقم) مذكر مفرد → <strong>Quel</strong>.'
+  },
+
+  /* ═══ QUELLE – féminin singulier ═══ */
+  {
+    form:'Quelle', tag:'tag-quelle',
+    text:'Complète la question :<br><em>« ___ est ta nationalité ? »</em>',
+    ar:'أكمل السؤال :<br><em>« ___ جنسيتك؟ »</em>',
+    choices:['Quel','Quels','Quelles','Quelle'], answer:3,
+    jus:'<strong>Quelle</strong> → féminin singulier.<br><em>Nationalité</em> = <strong>une</strong> nationalité → féminin singulier. ✔ <em>Quelle est ta nationalité ?</em>',
+    jar:'كلمة <em>nationalité</em> (جنسية) مؤنث مفرد → <strong>Quelle</strong>.'
+  },
+  {
+    form:'Quelle', tag:'tag-quelle',
+    text:'Complète la question :<br><em>« ___ langue parles-tu ? »</em>',
+    ar:'أكمل السؤال :<br><em>« ___ لغةً تتكلم؟ »</em>',
+    choices:['Quelle','Quel','Quels','Quelles'], answer:0,
+    jus:'<strong>Quelle</strong> → féminin singulier.<br><em>Langue</em> = <strong>une</strong> langue → féminin singulier. ✔ <em>Quelle langue parles-tu ?</em>',
+    jar:'كلمة <em>langue</em> (لغة) مؤنث مفرد → <strong>Quelle</strong>.'
+  },
+  {
+    form:'Quelle', tag:'tag-quelle',
+    text:'Complète la question :<br><em>« ___ est ta ville natale ? »</em>',
+    ar:'أكمل السؤال :<br><em>« ___ مدينتك الأصلية؟ »</em>',
+    choices:['Quel','Quelle','Quels','Quelles'], answer:1,
+    jus:'<strong>Quelle</strong> → féminin singulier.<br><em>Ville</em> = <strong>une</strong> ville → féminin singulier. ✔ <em>Quelle est ta ville natale ?</em>',
+    jar:'كلمة <em>ville</em> (مدينة) مؤنث مفرد → <strong>Quelle</strong>.'
+  },
+  {
+    form:'Quelle', tag:'tag-quelle',
+    text:'Complète la question :<br><em>« ___ est ton adresse e-mail ? »</em>',
+    ar:'أكمل السؤال :<br><em>« ___ عنوانك الإلكتروني؟ »</em>',
+    choices:['Quels','Quel','Quelle','Quelles'], answer:2,
+    jus:'<strong>Quelle</strong> → féminin singulier.<br><em>Adresse</em> = <strong>une</strong> adresse → féminin singulier. ✔ <em>Quelle est ton adresse e-mail ?</em>',
+    jar:'كلمة <em>adresse</em> (عنوان) مؤنث مفرد → <strong>Quelle</strong>.'
+  },
+
+  /* ═══ QUELS – masculin pluriel ═══ */
+  {
+    form:'Quels', tag:'tag-quels',
+    text:'Complète la question :<br><em>« ___ sont tes pays préférés ? »</em>',
+    ar:'أكمل السؤال :<br><em>« ___ بلدانك المفضلة؟ »</em>',
+    choices:['Quel','Quelles','Quelle','Quels'], answer:3,
+    jus:'<strong>Quels</strong> → masculin pluriel.<br><em>Pays</em> au pluriel = <strong>des</strong> pays → masculin pluriel. ✔ <em>Quels sont tes pays préférés ?</em>',
+    jar:'كلمة <em>pays</em> جمع (بلدان) مذكر جمع → <strong>Quels</strong>.'
+  },
+  {
+    form:'Quels', tag:'tag-quels',
+    text:'Complète la question :<br><em>« ___ sports pratiques-tu ? »</em>',
+    ar:'أكمل السؤال :<br><em>« ___ رياضات تمارس؟ »</em>',
+    choices:['Quels','Quelle','Quel','Quelles'], answer:0,
+    jus:'<strong>Quels</strong> → masculin pluriel.<br><em>Sports</em> = <strong>des</strong> sports → masculin pluriel (un sport → des sports). ✔ <em>Quels sports pratiques-tu ?</em>',
+    jar:'كلمة <em>sports</em> (رياضات) مذكر جمع → <strong>Quels</strong>.'
+  },
+  {
+    form:'Quels', tag:'tag-quels',
+    text:'Complète la question :<br><em>« ___ documents faut-il apporter ? »</em>',
+    ar:'أكمل السؤال :<br><em>« ___ وثائق يجب إحضارها؟ »</em>',
+    choices:['Quelle','Quels','Quelles','Quel'], answer:1,
+    jus:'<strong>Quels</strong> → masculin pluriel.<br><em>Documents</em> = <strong>des</strong> documents → masculin pluriel (un document → des documents). ✔ <em>Quels documents faut-il apporter ?</em>',
+    jar:'كلمة <em>documents</em> (وثائق) مذكر جمع → <strong>Quels</strong>.'
+  },
+
+  /* ═══ QUELLES – féminin pluriel ═══ */
+  {
+    form:'Quelles', tag:'tag-quelles',
+    text:'Complète la question :<br><em>« ___ langues parlez-vous ? »</em>',
+    ar:'أكمل السؤال :<br><em>« ___ لغات تتحدثون؟ »</em>',
+    choices:['Quel','Quelle','Quels','Quelles'], answer:3,
+    jus:'<strong>Quelles</strong> → féminin pluriel.<br><em>Langues</em> = <strong>des</strong> langues → féminin pluriel (une langue → des langues). ✔ <em>Quelles langues parlez-vous ?</em>',
+    jar:'كلمة <em>langues</em> (لغات) مؤنث جمع → <strong>Quelles</strong>.'
+  },
+  {
+    form:'Quelles', tag:'tag-quelles',
+    text:'Complète la question :<br><em>« ___ sont vos nationalités ? »</em>',
+    ar:'أكمل السؤال :<br><em>« ___ جنسياتكم؟ »</em>',
+    choices:['Quelles','Quels','Quel','Quelle'], answer:0,
+    jus:'<strong>Quelles</strong> → féminin pluriel.<br><em>Nationalités</em> = <strong>des</strong> nationalités → féminin pluriel (une nationalité → des nationalités). ✔ <em>Quelles sont vos nationalités ?</em>',
+    jar:'كلمة <em>nationalités</em> (جنسيات) مؤنث جمع → <strong>Quelles</strong>.'
+  },
+
+  /* ═══ CAS SPÉCIAUX ═══ */
+  {
+    form:'Quel', tag:'tag-quel',
+    text:'<strong>Phrase exclamative.</strong> Choisis la bonne forme :<br><em>« ___ beau prénom ! »</em>',
+    ar:'<strong>جملة تعجبية.</strong> اختر الشكل الصحيح :<br><em>« ___ اسم أول جميل! »</em>',
+    choices:['Quelle','Quels','Quelles','Quel'], answer:3,
+    jus:'<strong>Quel</strong> s\'utilise aussi en exclamation ! L\'accord reste le même : <em>prénom</em> = masculin singulier → <strong>Quel</strong>. ✔ <em>Quel beau prénom !</em><br>⚡ Règle à retenir : QUEL interrogatif = QUEL exclamatif, même accord.',
+    jar:'<strong>Quel</strong> يُستخدم أيضاً في التعجب! كلمة <em>prénom</em> مذكر مفرد → <strong>Quel</strong>. القاعدة واحدة في الاستفهام والتعجب.'
+  },
+  {
+    form:'Quelle', tag:'tag-quelle',
+    text:'<strong>Phrase exclamative.</strong> Choisis la bonne forme :<br><em>« ___ belle langue ! »</em>',
+    ar:'<strong>جملة تعجبية.</strong> اختر الشكل الصحيح :<br><em>« ___ لغةٌ جميلة! »</em>',
+    choices:['Quel','Quels','Quelle','Quelles'], answer:2,
+    jus:'<strong>Quelle</strong> → féminin singulier.<br><em>Langue</em> = féminin singulier, même en exclamation ! ✔ <em>Quelle belle langue !</em><br>⚡ QUEL interrogatif = QUEL exclamatif, même accord.',
+    jar:'<strong>Quelle</strong> مؤنث مفرد. كلمة <em>langue</em> (لغة) مؤنث مفرد → <strong>Quelle</strong>. نفس القاعدة في الاستفهام والتعجب.'
+  }
+];
+
+/* STATE */
+let answered = 0;
+const total = Q.length;
+const fs = {Quel:0,Quelle:0,Quels:0,Quelles:0};
+const ft = {Quel:0,Quelle:0,Quels:0,Quelles:0};
+Q.forEach(q=>ft[q.form]++);
+
+function buildQuiz(){
+  const c = document.getElementById('quiz-container');
+  const sl = document.createElement('div');
+  sl.className='section-label';
+  sl.innerHTML='<h2>Se présenter en français</h2><span class="stag">Interrogatif &amp; exclamatif</span><div class="section-sep"></div>';
+  c.appendChild(sl);
+
+  Q.forEach((q,i)=>{
+    const card = document.createElement('div');
+    card.className='question-card';
+    card.id='q'+i;
+    card.innerHTML=`
+      <div class="q-meta">
+        <span class="q-number">Question ${i+1} / ${total}</span>
+        <span class="q-tag ${q.tag}">${q.form}</span>
+      </div>
+      <div class="q-text">${q.text}</div>
+      <div class="q-ar">${q.ar}</div>
+      <div class="choices" id="ch-${i}">
+        ${q.choices.map((ch,ci)=>`<button class="choice" onclick="answer(${i},${ci})">${ch}</button>`).join('')}
+      </div>
+      <div class="justification" id="jus-${i}"></div>
+    `;
+    c.appendChild(card);
+  });
+  document.getElementById('progressWrap').style.display='flex';
+}
+
+function answer(qi,ci){
+  const q=Q[qi];
+  const btns=document.querySelectorAll(`#ch-${qi} .choice`);
+  btns.forEach(b=>b.disabled=true);
+  const ok=ci===q.answer;
+  btns[ci].classList.add(ok?'correct':'wrong');
+  if(!ok) btns[q.answer].classList.add('show-correct');
+  if(ok) fs[q.form]++;
+
+  const jus=document.getElementById('jus-'+qi);
+  jus.className='justification show '+(ok?'correct-jus':'wrong-jus');
+  jus.innerHTML=`<div class="jus-icon">${ok?'✓ Bravo !':'✗ Pas tout à fait…'}</div>${q.jus}<div class="jus-ar">${q.jar}</div>`;
+
+  answered++;
+  document.getElementById('progressFill').style.width=(answered/total*100)+'%';
+  document.getElementById('progressLabel').textContent=answered+' / '+total;
+  if(answered===total) setTimeout(showResult,700);
+}
+
+function showResult(){
+  const score=Object.values(fs).reduce((a,b)=>a+b,0);
+  let emoji,msg,mar;
+  if(score>=13){emoji='🏆';msg='Excellent ! Tu maîtrises toutes les formes de QUEL. Bravo !';mar='ممتاز! أتقنتَ جميع أشكال QUEL.';}
+  else if(score>=10){emoji='🌟';msg='Très bien ! Encore quelques erreurs, mais tu progresses bien.';mar='جيد جداً! بعض الأخطاء، لكنك تتقدم.';}
+  else if(score>=7){emoji='💪';msg='Pas mal ! Revois surtout le féminin (Quelle / Quelles).';mar='لا بأس! راجع المؤنث (Quelle / Quelles).';}
+  else{emoji='📚';msg='Continue ! Lis bien le mémo en haut et recommence.';mar='واصل التدريب! أعد قراءة الملخص في الأعلى.';}
+
+  const panel=document.getElementById('resultPanel');
+  panel.className='result-panel show';
+  panel.innerHTML=`
+    <div class="result-emoji">${emoji}</div>
+    <div class="result-score">${score} / ${total}</div>
+    <div class="result-sub">Score final · النتيجة النهائية</div>
+    <div class="result-breakdown">
+      ${['Quel','Quelle','Quels','Quelles'].map(f=>`
+        <div class="rb-item">
+          <div class="rb-form">${f}</div>
+          <div class="rb-score">${fs[f]} / ${ft[f]}</div>
+        </div>`).join('')}
+    </div>
+    <div class="result-msg">${msg}</div>
+    <div class="result-ar">${mar}</div>
+    <button class="btn-restart" onclick="location.reload()">🔄 Recommencer</button>
+  `;
+  panel.scrollIntoView({behavior:'smooth',block:'center'});
+}
+
+buildQuiz();
+</script>
+</body>
+</html>
